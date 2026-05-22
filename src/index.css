@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+@import 'leaflet/dist/leaflet.css';
+@import "tailwindcss";
+@config '../tailwind.config.ts';
+
+* {
+  font-family: "DM Sans", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply min-h-screen font-sans text-ink antialiased;
+  }
+}
+
+button{
+  cursor: pointer;
+}
+
+@keyframes offcanvas-slide-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes offcanvas-slide-out {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.offcanvas-panel-enter {
+  animation: offcanvas-slide-in 320ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+.offcanvas-panel-exit {
+  animation: offcanvas-slide-out 320ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+.offcanvas-backdrop-enter {
+  animation: offcanvas-fade-in 320ms ease-out forwards;
+}
+
+.offcanvas-backdrop-exit {
+  animation: offcanvas-fade-out 320ms ease-out forwards;
+}
+
+@keyframes offcanvas-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes offcanvas-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
