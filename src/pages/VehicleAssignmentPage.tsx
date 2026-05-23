@@ -1,6 +1,8 @@
 import { BusFront, ChevronLeft, ChevronRight, Search } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import ServiceRunningToggle from '../components/vehicle-assignment/ServiceRunningToggle.tsx'
+import AssignVehicleModal from '../components/vehicle-assignment/AssignVehicleModal.tsx'
+import AgreementBanner from '../components/shared/AgreementBanner.tsx'
 import FilterDropdown from '../components/ui/FilterDropdown.tsx'
 import {
   VA_HUB_FILTERS,
@@ -8,6 +10,7 @@ import {
   VA_SERVICE_FILTERS,
   VA_VEHICLE_STATUS,
   VEHICLE_ASSIGNMENT_ROWS,
+  type VehicleAssignmentForm,
   type VehicleAssignmentRow,
 } from '../data/vehicleAssignmentMock.ts'
 
@@ -20,6 +23,7 @@ function AssignmentCell({ value }: { value: string | null }) {
 
 export default function VehicleAssignmentPage() {
   const [rows, setRows] = useState<VehicleAssignmentRow[]>(VEHICLE_ASSIGNMENT_ROWS)
+  const [assignRow, setAssignRow] = useState<VehicleAssignmentRow | null>(null)
   const [serviceFilter, setServiceFilter] = useState<string>(VA_SERVICE_FILTERS[0])
   const [hubFilter, setHubFilter] = useState<string>(VA_HUB_FILTERS[0])
   const [vehicleStatus, setVehicleStatus] = useState<string>(VA_VEHICLE_STATUS[0])
@@ -64,17 +68,30 @@ export default function VehicleAssignmentPage() {
     setRows((prev) => prev.map((r) => (r.id === id ? { ...r, serviceRunning: running } : r)))
   }
 
+  const handleAssignSave = (rowId: string, data: VehicleAssignmentForm) => {
+    setRows((prev) =>
+      prev.map((row) =>
+        row.id === rowId
+          ? {
+              ...row,
+              vehicleNo: data.vehicleNo,
+              driver1: data.driver1Name,
+              driver2: data.driver2Name || null,
+            }
+          : row,
+      ),
+    )
+  }
+
   return (
     <div className="-m-4 bg-[#eef0f3] lg:-m-6">
-      <div className="border-b border-secondary-200 bg-surface-muted px-4 py-2.5 text-sm text-ink lg:px-6">
-        Please check, <strong>1 agreement(s)</strong> available for your action!{' '}
-        <button
-          type="button"
-          className="font-semibold text-primary underline-offset-2 hover:underline"
-        >
-          Click here
-        </button>
-      </div>
+      <AgreementBanner />
+
+      <AssignVehicleModal
+        row={assignRow}
+        onClose={() => setAssignRow(null)}
+        onSave={handleAssignSave}
+      />
 
       <div className="space-y-4 px-4 py-4 lg:px-6 lg:py-5">
         <div className="flex items-center gap-2">
@@ -179,6 +196,7 @@ export default function VehicleAssignmentPage() {
                       <td className="px-4 py-3.5 text-right">
                         <button
                           type="button"
+                          onClick={() => setAssignRow(row)}
                           className="text-sm font-medium text-primary hover:underline"
                         >
                           Assign

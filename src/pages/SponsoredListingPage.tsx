@@ -1,11 +1,15 @@
 import { Info, Megaphone, Smartphone, X } from 'lucide-react'
 import { useState } from 'react'
 import SponsoredFulfilledTab from '../components/sponsored/SponsoredFulfilledTab.tsx'
+import AgreementBanner from '../components/shared/AgreementBanner.tsx'
 import SponsoredLiveTab from '../components/sponsored/SponsoredLiveTab.tsx'
+import WhySponsoredAdsModal from '../components/sponsored/WhySponsoredAdsModal.tsx'
+import CreateSponsoredCampaignModal from '../components/sponsored/CreateSponsoredCampaignModal.tsx'
 import {
   RECOMMENDED_ROUTES,
   SPONSORED_TABS,
   SUMMARY_STATS,
+  type RecommendedRoute,
 } from '../data/sponsoredMock.ts'
 
 function formatCurrency(amount: number) {
@@ -15,18 +19,27 @@ function formatCurrency(amount: number) {
 export default function SponsoredListingPage() {
   const [activeTab, setActiveTab] = useState<(typeof SPONSORED_TABS)[number]['id']>('dashboard')
   const [bannerVisible, setBannerVisible] = useState(true)
+  const [whyAdsOpen, setWhyAdsOpen] = useState(false)
+  const [createCampaignOpen, setCreateCampaignOpen] = useState(false)
+  const [campaignPrefill, setCampaignPrefill] = useState<RecommendedRoute | null>(null)
+
+  const openCreateCampaign = (route?: RecommendedRoute) => {
+    setCampaignPrefill(route ?? null)
+    setCreateCampaignOpen(true)
+  }
 
   return (
     <div className="-m-4 bg-[#eef0f3] lg:-m-6">
-      <div className="border-b border-secondary-200 bg-surface-muted px-4 py-2.5 text-sm text-ink lg:px-6">
-        Please check, <strong>1 agreement(s)</strong> available for your action!{' '}
-        <button
-          type="button"
-          className="font-semibold text-primary underline-offset-2 hover:underline"
-        >
-          Click here
-        </button>
-      </div>
+      <WhySponsoredAdsModal open={whyAdsOpen} onClose={() => setWhyAdsOpen(false)} />
+      <CreateSponsoredCampaignModal
+        open={createCampaignOpen}
+        prefill={campaignPrefill}
+        onClose={() => {
+          setCreateCampaignOpen(false)
+          setCampaignPrefill(null)
+        }}
+      />
+      <AgreementBanner />
 
       <div className="space-y-0 px-4 py-4 lg:px-6 lg:py-5">
         {/* Page header */}
@@ -37,12 +50,14 @@ export default function SponsoredListingPage() {
           <div className="flex flex-wrap items-center gap-4">
             <button
               type="button"
+              onClick={() => setWhyAdsOpen(true)}
               className="text-sm font-medium text-primary hover:underline"
             >
               Why Sponsored Ads?
             </button>
             <button
               type="button"
+              onClick={() => openCreateCampaign()}
               className="rounded-md bg-primary px-5 py-2 text-sm font-bold text-ink-inverse hover:bg-primary-dark"
             >
               Create campaign
@@ -92,6 +107,7 @@ export default function SponsoredListingPage() {
                 </p>
                 <button
                   type="button"
+                  onClick={() => setWhyAdsOpen(true)}
                   className="mt-4 rounded-md border-2 border-primary bg-surface px-4 py-2 text-sm font-semibold text-primary hover:bg-primary-50"
                 >
                   More details
@@ -181,6 +197,7 @@ export default function SponsoredListingPage() {
                           <td className="px-4 py-3 text-right">
                             <button
                               type="button"
+                              onClick={() => openCreateCampaign(row)}
                               className="font-semibold text-primary hover:underline"
                             >
                               Create campaign
@@ -223,6 +240,7 @@ export default function SponsoredListingPage() {
                       </dl>
                       <button
                         type="button"
+                        onClick={() => openCreateCampaign(row)}
                         className="mt-3 text-sm font-semibold text-primary hover:underline"
                       >
                         Create campaign

@@ -66,6 +66,7 @@ export default function GeocodingCard() {
         message="Review geocoding gaps"
         actionLabel="View Details"
         showAlertIcon
+        actionTo="/tracking/geo-coding"
       />
     </article>
   )

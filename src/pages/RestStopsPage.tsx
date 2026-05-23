@@ -1,6 +1,7 @@
 import { Coffee } from 'lucide-react'
 import { useCallback, useMemo, useState } from 'react'
 import RestStopsStep1Search from '../components/rest-stops/RestStopsStep1Search.tsx'
+import AgreementBanner from '../components/shared/AgreementBanner.tsx'
 import RestStopsStep2Services from '../components/rest-stops/RestStopsStep2Services.tsx'
 import RestStopsStep3Map from '../components/rest-stops/RestStopsStep3Map.tsx'
 import RestStopsStep4Config from '../components/rest-stops/RestStopsStep4Config.tsx'
@@ -64,17 +65,7 @@ export default function RestStopsPage() {
 
   return (
     <div className="-m-4 min-w-0 bg-[#eef0f3] lg:-m-6">
-      <div className="border-b border-secondary-200 bg-surface-muted px-3 py-2.5 text-sm text-ink sm:px-4 lg:px-6">
-        <p className="leading-relaxed">
-          Please check, <strong>1 agreement(s)</strong> available for your action!{' '}
-          <button
-            type="button"
-            className="font-semibold text-primary underline-offset-2 hover:underline"
-          >
-            Click here
-          </button>
-        </p>
-      </div>
+      <AgreementBanner />
 
       <div className="space-y-4 px-3 py-4 sm:px-4 lg:px-6 lg:py-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">

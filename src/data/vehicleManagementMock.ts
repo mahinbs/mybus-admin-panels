@@ -2,6 +2,14 @@ export const VM_EXPIRY_FILTERS = ['All', 'Expired', 'Expiring soon', 'Valid'] as
 
 export const VM_VENDOR_FILTERS = ['All', 'TrackingGo', 'FleetTrack', 'GPS India'] as const
 
+export const VM_GPS_VENDORS = ['TrackingGo', 'FleetTrack', 'GPS India'] as const
+
+export type VehicleGpsForm = {
+  hasGpsDevice: boolean
+  gpsVendor: string
+  gpsDeviceId: string
+}
+
 export const VM_GPS_STATUS_FILTERS = ['All', 'Active', 'Inactive'] as const
 
 export const VM_VEHICLE_STATUS_FILTERS = ['All', 'Assigned', 'Unassigned'] as const

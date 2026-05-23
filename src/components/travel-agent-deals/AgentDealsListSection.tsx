@@ -1,7 +1,7 @@
 import { Search } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import type { AgentDeal, TaDealTabId } from '../../data/travelAgentDealsMock.ts'
-import { AGENT_DEALS, TA_DEAL_TYPE_FILTERS } from '../../data/travelAgentDealsMock.ts'
+import { TA_DEAL_TYPE_FILTERS } from '../../data/travelAgentDealsMock.ts'
 import FilterDropdown from '../ui/FilterDropdown.tsx'
 import AgentDealsEmptyIllustration from './AgentDealsEmptyIllustration.tsx'
 
@@ -9,19 +9,21 @@ type AgentDealsListSectionProps = {
   tab: TaDealTabId
   columns: readonly string[]
   showStatusToggle?: boolean
+  deals?: AgentDeal[]
 }
 
 export default function AgentDealsListSection({
   tab,
   columns,
   showStatusToggle = false,
+  deals: dealsProp = [],
 }: AgentDealsListSectionProps) {
   const [dealType, setDealType] = useState<string>(TA_DEAL_TYPE_FILTERS[0])
   const [statusFilter, setStatusFilter] = useState<'Active' | 'Inactive'>('Active')
   const [searchQuery, setSearchQuery] = useState('')
 
   const deals = useMemo(() => {
-    let list = AGENT_DEALS.filter((d) => d.tab === tab)
+    let list = dealsProp.filter((d) => d.tab === tab)
 
     if (dealType !== 'All') {
       list = list.filter((d) => d.dealType === dealType)
@@ -41,7 +43,7 @@ export default function AgentDealsListSection({
     }
 
     return list
-  }, [tab, dealType, statusFilter, showStatusToggle, searchQuery])
+  }, [tab, dealType, statusFilter, showStatusToggle, searchQuery, dealsProp])
 
   return (
     <section className="overflow-hidden rounded-lg border border-secondary-200 bg-surface shadow-soft">

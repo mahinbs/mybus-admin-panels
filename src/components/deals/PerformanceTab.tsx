@@ -8,9 +8,12 @@ import {
 import { useState } from 'react'
 import {
   RECOMMENDED_DEALS,
+  RECOMMENDED_DEALS_PREVIEW_COUNT,
   SUMMARY_PERIOD_OPTIONS,
+  type RecommendedDeal,
 } from '../../data/myDealsMock.ts'
 import PeriodDropdown from './PeriodDropdown.tsx'
+import ReviewCreateDealModal from './ReviewCreateDealModal.tsx'
 
 function NewBadge() {
   return (
@@ -22,9 +25,20 @@ function NewBadge() {
 
 export default function PerformanceTab() {
   const [period, setPeriod] = useState<string>(SUMMARY_PERIOD_OPTIONS[1])
+  const [selectedDeal, setSelectedDeal] = useState<RecommendedDeal | null>(null)
+  const [showAllDeals, setShowAllDeals] = useState(false)
+
+  const visibleDeals = showAllDeals
+    ? RECOMMENDED_DEALS
+    : RECOMMENDED_DEALS.slice(0, RECOMMENDED_DEALS_PREVIEW_COUNT)
+  const hasMoreDeals = RECOMMENDED_DEALS.length > RECOMMENDED_DEALS_PREVIEW_COUNT
 
   return (
     <>
+      <ReviewCreateDealModal
+        deal={selectedDeal}
+        onClose={() => setSelectedDeal(null)}
+      />
       <section className="mt-6">
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-base font-bold text-ink">Summary</h2>
@@ -100,7 +114,7 @@ export default function PerformanceTab() {
         </div>
 
         <div className="space-y-2">
-          {RECOMMENDED_DEALS.map((deal) => (
+          {visibleDeals.map((deal) => (
             <div
               key={deal.id}
               className="rounded-lg border border-primary-100 bg-surface p-4 shadow-soft lg:grid lg:grid-cols-[minmax(200px,2fr)_repeat(4,minmax(100px,1fr))_minmax(140px,1fr)] lg:items-center lg:gap-0 lg:p-0"
@@ -136,6 +150,7 @@ export default function PerformanceTab() {
               <div className="px-4 py-3 lg:text-right">
                 <button
                   type="button"
+                  onClick={() => setSelectedDeal(deal)}
                   className="text-sm font-semibold text-primary hover:underline"
                 >
                   Review &amp; create deal
@@ -145,14 +160,17 @@ export default function PerformanceTab() {
           ))}
         </div>
 
-        <div className="mt-4 text-center">
-          <button
-            type="button"
-            className="text-sm font-semibold text-primary hover:underline"
-          >
-            View All
-          </button>
-        </div>
+        {hasMoreDeals && (
+          <div className="mt-4 text-center">
+            <button
+              type="button"
+              onClick={() => setShowAllDeals((current) => !current)}
+              className="text-sm font-semibold text-primary hover:underline"
+            >
+              {showAllDeals ? 'Show less' : 'View All'}
+            </button>
+          </div>
+        )}
       </section>
     </>
   )

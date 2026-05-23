@@ -7,15 +7,20 @@ import MyDealsPage from './pages/MyDealsPage.tsx'
 import BannerAdsPage from './pages/BannerAdsPage.tsx'
 import ComplaintsPage from './pages/ComplaintsPage.tsx'
 import PriceAlertPage from './pages/PriceAlertPage.tsx'
+import CreatePriceAlertHubPage from './pages/CreatePriceAlertHubPage.tsx'
+import EditPriceAlertHubPage from './pages/EditPriceAlertHubPage.tsx'
 import SeatSellerTravelAgentsPage from './pages/SeatSellerTravelAgentsPage.tsx'
 import TravelAgentDealsPage from './pages/TravelAgentDealsPage.tsx'
 import RouteSuggestionPage from './pages/RouteSuggestionPage.tsx'
 import RatesReviewsPage from './pages/RatesReviewsPage.tsx'
+import ServiceDetailsPage from './pages/ServiceDetailsPage.tsx'
+import ReviewDetailsPage from './pages/ReviewDetailsPage.tsx'
 import SponsoredListingPage from './pages/SponsoredListingPage.tsx'
 import GpsIconsPage from './pages/GpsIconsPage.tsx'
 import SmsTrackingPage from './pages/SmsTrackingPage.tsx'
 import ArrivalReportsPage from './pages/ArrivalReportsPage.tsx'
 import GeoCodingPage from './pages/GeoCodingPage.tsx'
+import GeoCodingServiceLocationPage from './pages/GeoCodingServiceLocationPage.tsx'
 import VehicleAssignmentPage from './pages/VehicleAssignmentPage.tsx'
 import VehicleManagementPage from './pages/VehicleManagementPage.tsx'
 import BusImagesPage from './pages/BusImagesPage.tsx'
@@ -69,7 +74,14 @@ function App() {
           <Route path="/banner-ads" element={<BannerAdsPage />} />
           <Route path="/complaints" element={<ComplaintsPage />} />
           <Route path="/rates-reviews" element={<RatesReviewsPage />} />
+          <Route path="/rates-reviews/services/:serviceId" element={<ServiceDetailsPage />} />
+          <Route
+            path="/rates-reviews/services/:serviceId/reviews/:reviewId"
+            element={<ReviewDetailsPage />}
+          />
           <Route path="/price-alert" element={<PriceAlertPage />} />
+          <Route path="/price-alert/create-hub" element={<CreatePriceAlertHubPage />} />
+          <Route path="/price-alert/edit-hub/:hubName" element={<EditPriceAlertHubPage />} />
           <Route path="/seatseller" element={<SeatSellerTravelAgentsPage />} />
           <Route path="/travel-agent-deals" element={<TravelAgentDealsPage />} />
           <Route path="/route-suggestion" element={<RouteSuggestionPage />} />
@@ -78,6 +90,10 @@ function App() {
           <Route path="/tracking/sms" element={<SmsTrackingPage />} />
           <Route path="/tracking/arrival-reports" element={<ArrivalReportsPage />} />
           <Route path="/tracking/geo-coding" element={<GeoCodingPage />} />
+          <Route
+            path="/tracking/geo-coding/services/:serviceId"
+            element={<GeoCodingServiceLocationPage />}
+          />
           <Route path="/tracking/vehicle-assignment" element={<VehicleAssignmentPage />} />
           <Route path="/tracking/vehicle-management" element={<VehicleManagementPage />} />
           <Route path="/bus-config/bus-images" element={<BusImagesPage />} />

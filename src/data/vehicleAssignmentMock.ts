@@ -21,6 +21,25 @@ export const VA_VEHICLE_STATUS = ['All', 'Assigned', 'Not assigned'] as const
 
 export const VA_PAGE_SIZE_OPTIONS = ['10', '20', '50'] as const
 
+export const VA_VEHICLE_OPTIONS = [
+  'AR01S0268',
+  'KA01AB1234',
+  'KA02CD5678',
+  'AP09XY4321',
+  'TS07MN8765',
+] as const
+
+export type VehicleAssignmentForm = {
+  vehicleNo: string
+  driver1Name: string
+  driver1Contact: string
+  driver2Name: string
+  driver2Contact: string
+  croContact: string
+  lockCombination: boolean
+  serviceRunningDay: string
+}
+
 export type VehicleAssignmentRow = {
   id: string
   time: string

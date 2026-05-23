@@ -5,9 +5,13 @@ import {
   TA_SUMMARY_METRICS,
 } from '../../data/travelAgentDealsMock.ts'
 
-export default function AgentDealsSummary() {
+export default function AgentDealsSummary({ dealsCreated = 0 }: { dealsCreated?: number }) {
   const [timeframe, setTimeframe] = useState<string>(TA_DEAL_TIMEFRAMES[0])
   const [open, setOpen] = useState(false)
+
+  const metrics = TA_SUMMARY_METRICS.map((metric) =>
+    metric.id === 'created' ? { ...metric, value: String(dealsCreated) } : metric,
+  )
 
   return (
     <section className="rounded-lg border border-secondary-200 bg-surface shadow-soft">
@@ -54,7 +58,7 @@ export default function AgentDealsSummary() {
       </div>
 
       <div className="grid divide-y divide-secondary-100 sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-5">
-        {TA_SUMMARY_METRICS.map((metric) => (
+        {metrics.map((metric) => (
           <div
             key={metric.id}
             className="border-l-[3px] border-primary px-4 py-4 sm:border-l-[3px]"

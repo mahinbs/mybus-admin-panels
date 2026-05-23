@@ -68,7 +68,42 @@ export const RECOMMENDED_DEALS: RecommendedDeal[] = [
     discount: '10%',
     rankBoost: 'Up to 20 ranks',
   },
+  {
+    id: '6',
+    time: '10:30 PM',
+    route: 'Hyderabad - Vijayawada',
+    rating: 4.0,
+    busType: 'A/C Seater / Sleeper (2+1)',
+    offerStarts: '8 hr',
+    occupancyLessThan: '72%',
+    discount: '12%',
+    rankBoost: 'Up to 18 ranks',
+  },
+  {
+    id: '7',
+    time: '09:15 PM',
+    route: 'Bangalore - Chennai',
+    rating: 4.4,
+    busType: 'Volvo A/C Sleeper (2+1)',
+    offerStarts: '6 hr',
+    occupancyLessThan: '65%',
+    discount: '10%',
+    rankBoost: 'Up to 17 ranks',
+  },
+  {
+    id: '8',
+    time: '10:45 PM',
+    route: 'Coimbatore - Bangalore',
+    rating: 4.2,
+    busType: 'Non A/C Seater / Sleeper (2+1)',
+    offerStarts: '6 hr',
+    occupancyLessThan: '58%',
+    discount: '10%',
+    rankBoost: 'Up to 15 ranks',
+  },
 ]
+
+export const RECOMMENDED_DEALS_PREVIEW_COUNT = 5
 
 export const DEAL_TABS = [
   { id: 'performance', label: 'PERFORMANCE' },

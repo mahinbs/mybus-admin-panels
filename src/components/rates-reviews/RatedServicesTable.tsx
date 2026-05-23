@@ -1,5 +1,6 @@
 import { Users } from 'lucide-react'
 import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 import {
   RATED_SERVICES,
   RNR_LOCATIONS,
@@ -125,12 +126,12 @@ export default function RatedServicesTable() {
                     </span>
                   </td>
                   <td className="px-4 py-4 text-right">
-                    <button
-                      type="button"
+                    <Link
+                      to={`/rates-reviews/services/${service.id}`}
                       className="text-sm font-medium text-primary hover:underline"
                     >
                       View
-                    </button>
+                    </Link>
                   </td>
                 </tr>
               )

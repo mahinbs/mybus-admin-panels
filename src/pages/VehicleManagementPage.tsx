@@ -1,6 +1,8 @@
 import { Bus, ChevronLeft, ChevronRight, Plus, Search, Trash2 } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import VehicleImageUploadModal from '../components/vehicle-management/VehicleImageUploadModal.tsx'
+import EditGpsModal from '../components/vehicle-management/EditGpsModal.tsx'
+import AgreementBanner from '../components/shared/AgreementBanner.tsx'
 import FilterDropdown from '../components/ui/FilterDropdown.tsx'
 import {
   VM_EXPIRY_FILTERS,
@@ -9,10 +11,12 @@ import {
   VM_VENDOR_FILTERS,
   VM_VEHICLE_STATUS_FILTERS,
   VEHICLE_MGMT_ROWS,
+  type VehicleGpsForm,
   type VehicleMgmtRow,
 } from '../data/vehicleManagementMock.ts'
 
 export default function VehicleManagementPage() {
+  const [rows, setRows] = useState<VehicleMgmtRow[]>(VEHICLE_MGMT_ROWS)
   const [expiryFilter, setExpiryFilter] = useState<string>(VM_EXPIRY_FILTERS[0])
   const [vendorFilter, setVendorFilter] = useState<string>(VM_VENDOR_FILTERS[0])
   const [gpsStatusFilter, setGpsStatusFilter] = useState<string>(VM_GPS_STATUS_FILTERS[0])
@@ -23,9 +27,10 @@ export default function VehicleManagementPage() {
   const [page, setPage] = useState(1)
   const [pageSize, setPageSize] = useState(20)
   const [imageUploadVehicle, setImageUploadVehicle] = useState<VehicleMgmtRow | null>(null)
+  const [editGpsVehicle, setEditGpsVehicle] = useState<VehicleMgmtRow | null>(null)
 
   const filtered = useMemo(() => {
-    let list = [...VEHICLE_MGMT_ROWS]
+    let list = [...rows]
     const q = searchQuery.trim().toLowerCase()
 
     if (expiryFilter === 'Expired') {
@@ -55,13 +60,28 @@ export default function VehicleManagementPage() {
     }
 
     return list
-  }, [expiryFilter, vendorFilter, gpsStatusFilter, vehicleStatusFilter, searchQuery])
+  }, [rows, expiryFilter, vendorFilter, gpsStatusFilter, vehicleStatusFilter, searchQuery])
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize))
   const safePage = Math.min(page, totalPages)
   const pageRows = filtered.slice((safePage - 1) * pageSize, safePage * pageSize)
   const rangeStart = filtered.length === 0 ? 0 : (safePage - 1) * pageSize + 1
   const rangeEnd = Math.min(safePage * pageSize, filtered.length)
+
+  const handleGpsSave = (vehicleId: string, data: VehicleGpsForm) => {
+    setRows((prev) =>
+      prev.map((row) =>
+        row.id === vehicleId
+          ? {
+              ...row,
+              gpsId: data.gpsDeviceId,
+              gpsVendor: data.gpsVendor,
+              gpsStatus: data.hasGpsDevice ? 'Active' : 'Inactive',
+            }
+          : row,
+      ),
+    )
+  }
 
   return (
     <div className="-m-4 bg-[#eef0f3] lg:-m-6">
@@ -70,15 +90,13 @@ export default function VehicleManagementPage() {
         onClose={() => setImageUploadVehicle(null)}
       />
 
-      <div className="border-b border-secondary-200 bg-surface-muted px-4 py-2.5 text-sm text-ink lg:px-6">
-        Please check, <strong>1 agreement(s)</strong> available for your action!{' '}
-        <button
-          type="button"
-          className="font-semibold text-primary underline-offset-2 hover:underline"
-        >
-          Click here
-        </button>
-      </div>
+      <EditGpsModal
+        vehicle={editGpsVehicle}
+        onClose={() => setEditGpsVehicle(null)}
+        onSave={handleGpsSave}
+      />
+
+      <AgreementBanner />
 
       <div className="space-y-4 px-4 py-4 lg:px-6 lg:py-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -211,6 +229,7 @@ export default function VehicleManagementPage() {
                       <td className="px-4 py-3.5">
                         <button
                           type="button"
+                          onClick={() => setEditGpsVehicle(row)}
                           className="text-sm font-medium text-primary hover:underline"
                         >
                           Edit GPS

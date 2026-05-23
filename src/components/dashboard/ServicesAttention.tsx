@@ -6,7 +6,9 @@ import {
   SORT_OPTIONS,
 } from '../../data/dashboardMock.ts'
 import FilterDropdown from '../ui/FilterDropdown.tsx'
+import CreateMyDealModal from './CreateMyDealModal.tsx'
 import OccupancyRing from './OccupancyRing.tsx'
+import RevMaxProgramModal from './RevMaxProgramModal.tsx'
 
 function occupancyColor(level: string) {
   if (level === 'High') return 'text-success'
@@ -20,6 +22,8 @@ export default function ServicesAttention() {
   const [sortBy, setSortBy] = useState<string>(SORT_OPTIONS[0])
   const [source, setSource] = useState<string>(LOCATIONS[0])
   const [destination, setDestination] = useState<string>(LOCATIONS[0])
+  const [createDealOpen, setCreateDealOpen] = useState(false)
+  const [revMaxOpen, setRevMaxOpen] = useState(false)
 
   const filteredServices = useMemo(() => {
     let list = [...SERVICES]
@@ -46,6 +50,12 @@ export default function ServicesAttention() {
   const selected = SERVICES.find((s) => s.id === selectedId) ?? SERVICES[0]
 
   return (
+    <>
+    <CreateMyDealModal
+      service={createDealOpen ? selected : null}
+      onClose={() => setCreateDealOpen(false)}
+    />
+    <RevMaxProgramModal open={revMaxOpen} onClose={() => setRevMaxOpen(false)} />
     <section className="rounded-xl border border-secondary-200 bg-surface shadow-soft">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-secondary-200 px-4 py-3">
         <h2 className="text-base font-bold text-ink">Services that need attention</h2>
@@ -161,6 +171,7 @@ export default function ServicesAttention() {
             </p>
             <button
               type="button"
+              onClick={() => setCreateDealOpen(true)}
               className="mt-3 w-full rounded-md bg-primary px-3 py-2 text-sm font-bold text-ink-inverse hover:bg-primary-dark"
             >
               Create MY Deal
@@ -175,6 +186,7 @@ export default function ServicesAttention() {
             </p>
             <button
               type="button"
+              onClick={() => setRevMaxOpen(true)}
               className="mt-3 w-full rounded-md bg-primary px-3 py-2 text-sm font-bold text-ink-inverse hover:bg-primary-dark"
             >
               Enrol in revMax
@@ -183,5 +195,6 @@ export default function ServicesAttention() {
         </div>
       </div>
     </section>
+    </>
   )
 }

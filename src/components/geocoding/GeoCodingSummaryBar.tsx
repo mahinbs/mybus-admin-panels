@@ -2,6 +2,7 @@ import { GEOCODING_LEGEND } from '../../data/geocodingMock.ts'
 
 type Segment = {
   notGeocodedPercent: number
+  notGeocodedCount?: number
   geocodedPercent: number
   geocodedCount: number
   lowDetectionPercent: number
@@ -28,12 +29,14 @@ function SegmentedBar({ data }: { data: Segment }) {
         ))}
       </div>
       <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink">
-        <span>{data.notGeocodedPercent}% Not Geocoded</span>
+        <span>
+          {data.notGeocodedCount ?? 0} ({data.notGeocodedPercent}%) Not Geocoded
+        </span>
         <span className="font-semibold text-success">
-          {data.geocodedPercent}% Geocoded ({data.geocodedCount})
+          {data.geocodedCount} ({data.geocodedPercent}%) Geocoded
         </span>
         <span className="font-semibold text-warning">
-          {data.lowDetectionPercent}% Low detection ({data.lowDetectionCount})
+          {data.lowDetectionCount} ({data.lowDetectionPercent}%) Low detection
         </span>
       </div>
     </div>

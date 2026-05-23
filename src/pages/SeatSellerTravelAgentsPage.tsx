@@ -1,29 +1,43 @@
 import { Check, UserCog } from 'lucide-react'
+import { useState } from 'react'
 import FeatureIllustration from '../components/seatseller/FeatureIllustration.tsx'
+import SeatSellerTermsModal from '../components/seatseller/SeatSellerTermsModal.tsx'
+import AgreementBanner from '../components/shared/AgreementBanner.tsx'
 import {
   SEATSELLER_BENEFITS,
   SEATSELLER_FEATURES,
   SEATSELLER_PRICING,
 } from '../data/seatsellerMock.ts'
+import { setSeatSellerProgramActive } from '../data/travelAgentDealsMock.ts'
 
 export default function SeatSellerTravelAgentsPage() {
+  const [termsOpen, setTermsOpen] = useState(false)
+  const [programEnabled, setProgramEnabled] = useState(false)
+
   return (
     <div className="-m-4 bg-[#eef0f3] lg:-m-6">
-      <div className="border-b border-secondary-200 bg-surface-muted px-4 py-2.5 text-sm text-ink lg:px-6">
-        Please check, <strong>1 agreement(s)</strong> available for your action!{' '}
-        <button
-          type="button"
-          className="font-semibold text-primary underline-offset-2 hover:underline"
-        >
-          Click here
-        </button>
-      </div>
+      <AgreementBanner />
+
+      <SeatSellerTermsModal
+        open={termsOpen}
+        onClose={() => setTermsOpen(false)}
+        onAccept={() => {
+      setProgramEnabled(true)
+      setSeatSellerProgramActive(true)
+    }}
+      />
 
       <div className="space-y-4 px-4 py-4 lg:px-6 lg:py-6">
         <div className="flex items-center gap-2">
           <UserCog className="h-5 w-5 text-primary" strokeWidth={2} />
           <h1 className="text-xl font-bold text-ink">SeatSeller Travel Agents</h1>
         </div>
+
+        {programEnabled && (
+          <div className="rounded-md border border-success/30 bg-success-light px-4 py-3 text-sm font-medium text-success">
+            SeatSeller Travel Agents program enabled successfully.
+          </div>
+        )}
 
         <section className="overflow-hidden rounded-xl border border-secondary-200 bg-surface shadow-soft">
           <div className="grid lg:grid-cols-2">
@@ -80,9 +94,11 @@ export default function SeatSellerTravelAgentsPage() {
                   </p>
                   <button
                     type="button"
-                    className="shrink-0 rounded-md bg-primary px-6 py-2.5 text-sm font-bold text-ink-inverse transition hover:bg-primary-dark"
+                    disabled={programEnabled}
+                    onClick={() => setTermsOpen(true)}
+                    className="shrink-0 rounded-md bg-primary px-6 py-2.5 text-sm font-bold text-ink-inverse transition hover:bg-primary-dark disabled:cursor-not-allowed disabled:bg-secondary-200 disabled:text-ink-muted"
                   >
-                    Enable program
+                    {programEnabled ? 'Program enabled' : 'Enable program'}
                   </button>
                 </div>
               </div>

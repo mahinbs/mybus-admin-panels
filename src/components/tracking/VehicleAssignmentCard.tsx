@@ -121,6 +121,7 @@ export default function VehicleAssignmentCard() {
       <TrackingCardFooter
         message="0 pax affected in last 7 days"
         actionLabel="View today's assignment"
+        showAssignmentModal
       />
     </article>
   )

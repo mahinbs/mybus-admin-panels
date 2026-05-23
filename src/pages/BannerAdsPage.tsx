@@ -1,5 +1,6 @@
 import { Check, Image, Monitor, Smartphone } from 'lucide-react'
 import { useState } from 'react'
+import AgreementBanner from '../components/shared/AgreementBanner.tsx'
 import CreateBannerAdOffcanvas from '../components/banner/CreateBannerAdOffcanvas.tsx'
 import { BANNER_PACKAGES, RECOMMENDED_BANNER_COLUMNS } from '../data/bannerAdsMock.ts'
 
@@ -39,15 +40,7 @@ export default function BannerAdsPage() {
         open={createOpen}
         onClose={() => setCreateOpen(false)}
       />
-      <div className="border-b border-secondary-200 bg-surface-muted px-4 py-2.5 text-sm text-ink lg:px-6">
-        Please check, <strong>1 agreement(s)</strong> available for your action!{' '}
-        <button
-          type="button"
-          className="font-semibold text-primary underline-offset-2 hover:underline"
-        >
-          Click here
-        </button>
-      </div>
+      <AgreementBanner />
 
       <div className="space-y-6 px-4 py-6 lg:px-6 lg:py-8">
         {/* Hero */}

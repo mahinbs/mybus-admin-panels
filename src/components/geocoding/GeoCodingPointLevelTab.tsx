@@ -44,7 +44,7 @@ export default function GeoCodingPointLevelTab() {
 
   return (
     <div>
-      <div className="flex flex-wrap items-center gap-2 border-b border-secondary-100 px-4 py-3">
+      <div className="flex flex-col gap-3 border-b border-secondary-100 px-4 py-3 sm:flex-row sm:flex-wrap sm:items-center">
         <FilterDropdown
           prefixLabel="Sort"
           value={sortBy.replace('Sort: ', '')}
@@ -54,8 +54,9 @@ export default function GeoCodingPointLevelTab() {
             setPage(1)
           }}
           variant="sort"
+          className="w-full sm:w-auto"
         />
-        <div className="relative ml-auto min-w-[180px] flex-1 sm:max-w-[220px]">
+        <div className="relative min-w-0 w-full sm:ml-auto sm:max-w-[220px]">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" />
           <input
             type="text"
@@ -70,7 +71,7 @@ export default function GeoCodingPointLevelTab() {
         </div>
       </div>
 
-      <div className="overflow-x-auto">
+      <div className="hidden overflow-x-auto lg:block">
         <table className="w-full min-w-[560px] text-left text-sm">
           <thead>
             <tr className="border-b border-secondary-200 bg-secondary-50 text-xs font-semibold text-ink-muted">
@@ -107,6 +108,28 @@ export default function GeoCodingPointLevelTab() {
           </tbody>
         </table>
       </div>
+
+      <ul className="divide-y divide-secondary-100 lg:hidden">
+        {pageRows.map((row) => (
+          <li key={row.id} className="space-y-3 px-4 py-4">
+            <div>
+              <p className="font-medium text-ink">
+                {row.pointId}, {row.name}
+              </p>
+              <p className="text-xs text-ink-muted">{row.subtitle}</p>
+            </div>
+            <p className="text-sm text-ink">
+              Services: {row.geocoded}/{row.totalServices} geocoded
+            </p>
+            <button
+              type="button"
+              className="w-full rounded-md border border-primary py-2 text-sm font-semibold text-primary hover:bg-primary-50 sm:w-auto sm:border-0 sm:py-0 sm:hover:underline"
+            >
+              View all services
+            </button>
+          </li>
+        ))}
+      </ul>
 
       <GeoCodingPagination
         page={safePage}

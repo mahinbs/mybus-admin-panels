@@ -1,44 +1,89 @@
 import { Gem, Plus, RefreshCw } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import BusEmptyIllustration from '../components/price-alert/BusEmptyIllustration.tsx'
+import AgreementBanner from '../components/shared/AgreementBanner.tsx'
 import FilterDropdown from '../components/ui/FilterDropdown.tsx'
 import {
-  PRICE_ALERT_HUBS,
+  getHubRouteIds,
+  getPriceAlertHubOptions,
   PRICE_ALERT_META,
   PRICE_ALERT_ROUTES,
 } from '../data/priceAlertMock.ts'
 
+type PriceAlertLocationState = {
+  createdHubName?: string
+  updatedHubName?: string
+}
+
 export default function PriceAlertPage() {
-  const [hub, setHub] = useState<string>(PRICE_ALERT_HUBS[0])
+  const location = useLocation()
+  const navigate = useNavigate()
+  const [hubOptions, setHubOptions] = useState(() => getPriceAlertHubOptions())
+  const [hub, setHub] = useState<string>(hubOptions[0] ?? 'Default')
   const [routeLabel, setRouteLabel] = useState<string>(PRICE_ALERT_ROUTES[0].label)
+  const [createdHubMessage, setCreatedHubMessage] = useState<string | null>(null)
+
+  useEffect(() => {
+    const state = location.state as PriceAlertLocationState | null
+    if (state?.createdHubName) {
+      setCreatedHubMessage(`Hub "${state.createdHubName}" created successfully.`)
+      setHubOptions(getPriceAlertHubOptions())
+      setHub(state.createdHubName)
+      navigate(location.pathname, { replace: true, state: null })
+      return
+    }
+    if (state?.updatedHubName) {
+      setCreatedHubMessage(`Hub "${state.updatedHubName}" updated successfully.`)
+      setHubOptions(getPriceAlertHubOptions())
+      setHub(state.updatedHubName)
+      navigate(location.pathname, { replace: true, state: null })
+    }
+  }, [location.pathname, location.state, navigate])
+
+  useEffect(() => {
+    if (!hubOptions.includes(hub)) {
+      setHub(hubOptions[0] ?? 'Default')
+    }
+  }, [hub, hubOptions])
+
+  const hubRoutes = useMemo(() => {
+    const routeIds = getHubRouteIds(hub)
+    return PRICE_ALERT_ROUTES.filter((route) => routeIds.includes(route.id))
+  }, [hub])
+
+  useEffect(() => {
+    if (hubRoutes.length === 0) return
+    if (!hubRoutes.some((route) => route.label === routeLabel)) {
+      setRouteLabel(hubRoutes[0].label)
+    }
+  }, [hubRoutes, routeLabel])
 
   const selectedRoute = useMemo(
-    () => PRICE_ALERT_ROUTES.find((r) => r.label === routeLabel) ?? PRICE_ALERT_ROUTES[0],
-    [routeLabel],
+    () => hubRoutes.find((r) => r.label === routeLabel) ?? hubRoutes[0] ?? PRICE_ALERT_ROUTES[0],
+    [hubRoutes, routeLabel],
   )
 
-  const routeOptions = PRICE_ALERT_ROUTES.map((r) => r.label)
+  const routeOptions = hubRoutes.map((r) => r.label)
 
   return (
     <div className="-m-4 bg-[#eef0f3] lg:-m-6">
-      <div className="border-b border-secondary-200 bg-surface-muted px-4 py-2.5 text-sm text-ink lg:px-6">
-        Please check, <strong>1 agreement(s)</strong> available for your action!{' '}
-        <button
-          type="button"
-          className="font-semibold text-primary underline-offset-2 hover:underline"
-        >
-          Click here
-        </button>
-      </div>
+      <AgreementBanner />
 
       <div className="space-y-4 px-4 py-4 lg:px-6 lg:py-5">
         <h1 className="text-xl font-bold text-ink">Price Alert</h1>
+
+        {createdHubMessage && (
+          <div className="rounded-md border border-success/30 bg-success-light px-4 py-3 text-sm font-medium text-success">
+            {createdHubMessage}
+          </div>
+        )}
 
         <div className="flex flex-wrap items-end justify-between gap-4">
           <FilterDropdown
             prefixLabel="Hub"
             value={hub}
-            options={[...PRICE_ALERT_HUBS]}
+            options={hubOptions}
             onChange={setHub}
             className="min-w-[200px] sm:min-w-[280px]"
           />
@@ -52,13 +97,13 @@ export default function PriceAlertPage() {
               <RefreshCw className="h-4 w-4" strokeWidth={2} />
             </button>
             <div className="flex flex-col items-end gap-1">
-              <button
-                type="button"
+              <Link
+                to="/price-alert/create-hub"
                 className="inline-flex items-center gap-1.5 rounded-md bg-primary px-4 py-2 text-sm font-bold text-ink-inverse transition hover:bg-primary-dark"
               >
                 <Plus className="h-4 w-4" strokeWidth={2.5} />
                 Create Hub
-              </button>
+              </Link>
               <p className="text-right text-[11px] text-ink-muted">
                 Last updated at {PRICE_ALERT_META.lastUpdated}
               </p>
@@ -79,12 +124,12 @@ export default function PriceAlertPage() {
               searchable
               className="min-w-[220px] sm:min-w-[280px]"
             />
-            <button
-              type="button"
-              className="rounded-md border-2 border-primary bg-surface px-4 py-2 text-xs font-bold uppercase tracking-wide text-primary transition hover:bg-primary-50"
+            <Link
+              to={`/price-alert/edit-hub/${encodeURIComponent(hub)}`}
+              className="w-full rounded-md border-2 border-primary bg-surface px-4 py-2 text-center text-xs font-bold uppercase tracking-wide text-primary transition hover:bg-primary-50 sm:w-auto"
             >
               Edit hub (Edit/ Add route)
-            </button>
+            </Link>
           </div>
 
           {selectedRoute.hasActiveServices ? (

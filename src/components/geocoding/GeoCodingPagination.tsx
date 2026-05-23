@@ -23,7 +23,7 @@ export default function GeoCodingPagination({
   onPageSizeChange,
 }: GeoCodingPaginationProps) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-secondary-200 px-4 py-3 text-xs text-ink-muted">
+    <div className="flex flex-col gap-3 border-t border-secondary-200 px-4 py-3 text-xs text-ink-muted sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
       <div className="flex items-center gap-2">
         <span>Items per page:</span>
         <select

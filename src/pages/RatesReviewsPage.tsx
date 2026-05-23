@@ -1,6 +1,7 @@
 import { MessageSquare } from 'lucide-react'
 import { useState } from 'react'
 import NoRatingsTab from '../components/rates-reviews/NoRatingsTab.tsx'
+import AgreementBanner from '../components/shared/AgreementBanner.tsx'
 import RatingsReviewsTab from '../components/rates-reviews/RatingsReviewsTab.tsx'
 import { RNR_TABS, type RnrTabId } from '../data/ratesReviewsMock.ts'
 
@@ -9,15 +10,7 @@ export default function RatesReviewsPage() {
 
   return (
     <div className="-m-4 bg-[#eef0f3] lg:-m-6">
-      <div className="border-b border-secondary-200 bg-surface-muted px-4 py-2.5 text-sm text-ink lg:px-6">
-        Please check, <strong>1 agreement(s)</strong> available for your action!{' '}
-        <button
-          type="button"
-          className="font-semibold text-primary underline-offset-2 hover:underline"
-        >
-          Click here
-        </button>
-      </div>
+      <AgreementBanner />
 
       <div className="space-y-0 px-4 py-4 lg:px-6 lg:py-5">
         <div className="flex items-center gap-2">

@@ -45,3 +45,84 @@ export const PUNCTUALITY_STATS = {
   delayedDroppingPoints: { value: 164, total: 824 },
   paxAffected: 1083,
 } as const
+
+export type UnassignedServiceRow = {
+  id: string
+  route: string
+  serviceCode: string
+  startTime: string
+  paxAffected: number
+}
+
+export const UNASSIGNED_SERVICES_TODAY: UnassignedServiceRow[] = [
+  {
+    id: '1',
+    route: 'Bangalore-Kanigiri',
+    serviceCode: 'RNABANGALORE-KANIGIRI-0745PM',
+    startTime: '7:45 PM',
+    paxAffected: 3,
+  },
+  {
+    id: '2',
+    route: 'Hyderabad-Bangalore',
+    serviceCode: 'RNAHYDERABAD-BANGALORE-0830PM',
+    startTime: '8:30 PM',
+    paxAffected: 5,
+  },
+  {
+    id: '3',
+    route: 'Chennai-Bangalore',
+    serviceCode: 'RNACHENNAI-BANGALORE-0915PM',
+    startTime: '9:15 PM',
+    paxAffected: 2,
+  },
+  {
+    id: '4',
+    route: 'Bangalore-Hyderabad',
+    serviceCode: 'RNABANGALORE-HYDERABAD-1010PM',
+    startTime: '10:10 PM',
+    paxAffected: 4,
+  },
+  {
+    id: '5',
+    route: 'Nellore-Bangalore',
+    serviceCode: 'RNANELLORE-BANGALORE-1100PM',
+    startTime: '11:00 PM',
+    paxAffected: 1,
+  },
+  {
+    id: '6',
+    route: 'Kadapa-Bangalore',
+    serviceCode: 'RNAKADAPA-BANGALORE-1130PM',
+    startTime: '11:30 PM',
+    paxAffected: 6,
+  },
+  {
+    id: '7',
+    route: 'Bangalore-Chennai',
+    serviceCode: 'RNABANGALORE-CHENNAI-1205AM',
+    startTime: '12:05 AM',
+    paxAffected: 2,
+  },
+  {
+    id: '8',
+    route: 'Tirupati-Bangalore',
+    serviceCode: 'RNATIRUPATI-BANGALORE-1245AM',
+    startTime: '12:45 AM',
+    paxAffected: 3,
+  },
+  {
+    id: '9',
+    route: 'Bangalore-Nellore',
+    serviceCode: 'RNABANGALORE-NELLORE-0115AM',
+    startTime: '1:15 AM',
+    paxAffected: 1,
+  },
+  {
+    id: '10',
+    route: 'Bangalore-Kadapa',
+    serviceCode: 'RNABANGALORE-KADAPA-0200AM',
+    startTime: '2:00 AM',
+    paxAffected: 4,
+  },
+]
